@@ -1,0 +1,55 @@
+SLIDE 12 - the handler order that WILL NOT COMPILE
+
+This file has a .txt extension so it does not break the build. To reproduce the
+compiler error:
+
+    cp broken/B12_HandlerOrderWrong.java.txt src/B12_HandlerOrderWrong.java
+    javac -g -d out src/*.java
+
+Expected output:
+
+    src/B12_HandlerOrderWrong.java:24: error: exception InputMismatchException has
+    already been caught
+            catch (InputMismatchException e) {
+            ^
+    1 error
+
+Then delete it again:
+
+    rm src/B12_HandlerOrderWrong.java
+
+Why: catch (Exception e) is a net wide enough to catch everything below it in the
+hierarchy, including InputMismatchException. So the second block can never run,
+Java treats it as unreachable code, and Java refuses to compile unreachable code -
+exactly as it refuses code after a return. This is not a special exception rule.
+
+The fix is to swap the two blocks: most specific first, widest net LAST.
+
+This is good news for teaching - it is one of the rare mistakes the COMPILER
+catches for you. The dangerous version is the one that compiles: a catch (Exception e)
+that is correctly placed last and quietly swallows your own bugs. See slide 18.
+
+--------------------------------------------------------------------------------
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class B12_HandlerOrderWrong {
+
+    public static void main(String[] args) {
+        Scanner scnr = new Scanner("sunny");
+
+        try {
+            double tempF = scnr.nextDouble();
+            System.out.println(tempF);
+        }
+        catch (Exception e) {                    // WIDEST NET FIRST - the mistake
+            System.out.println("Something else");
+        }
+        catch (InputMismatchException e) {       // unreachable: already caught above
+            System.out.println("Not a number");
+        }
+
+        scnr.close();
+    }
+}

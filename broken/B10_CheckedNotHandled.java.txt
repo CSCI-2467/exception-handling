@@ -1,0 +1,41 @@
+SLIDE 10 - the version that WILL NOT COMPILE
+
+This file has a .txt extension so it does not break the build. To reproduce the
+compiler error, copy it into src/ with a .java extension and compile:
+
+    cp broken/B10_CheckedNotHandled.java.txt src/B10_CheckedNotHandled.java
+    javac -g -d out src/*.java
+
+Expected output (read it out loud - students will see this text hundreds of times):
+
+    src/B10_CheckedNotHandled.java:19: error: unreported exception IOException;
+    must be caught or declared to be thrown
+            Scanner f = new Scanner(Path.of("data/readings.csv"));
+                        ^
+    1 error
+
+Then delete it again:
+
+    rm src/B10_CheckedNotHandled.java
+
+Two ways to make it compile, and they are the whole catch-or-specify rule:
+    1. wrap the body in try/catch (IOException e)
+    2. add "throws IOException" to main's signature
+
+--------------------------------------------------------------------------------
+
+import java.nio.file.Path;
+import java.util.Scanner;
+
+public class B10_CheckedNotHandled {
+
+    public static void main(String[] args) {
+
+        // new Scanner(Path) throws IOException, which is CHECKED.
+        // This method neither catches it nor declares it, so this will not compile.
+        Scanner f = new Scanner(Path.of("data/readings.csv"));
+
+        System.out.println(f.nextLine());
+        f.close();
+    }
+}
