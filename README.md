@@ -28,9 +28,14 @@ where a number should be, the way a cheap thermometer displays `Err`.
 
 ## Requirements
 
-JDK 11 or newer. Written and tested on **JDK 21**.
+**JDK 17 or newer.** The project compiles for Java 17 (`maven.compiler.release` in
+`pom.xml`).
 
-Two things need a recent JDK:
+You do **not** need to install Maven. The project includes the Maven wrapper
+(`mvnw` / `mvnw.cmd`), which downloads the right Maven version (3.9.16) the first
+time you run it.
+
+Two things the code uses need a JDK newer than 8:
 
 | Feature | Needs | Used in |
 |---|---|---|
@@ -43,6 +48,27 @@ Two things need a recent JDK:
 
 **Run from the project root.** The demos use relative paths like `data/readings.csv`.
 "File not found" almost always means the working directory is wrong.
+
+Run any demo with the Maven wrapper. `-Ddemo=` takes the class name from the slide
+map below, and `-Dargs=` (optional) passes arguments to the program:
+
+```
+./mvnw -q compile exec:exec -Ddemo=Demo06_TryCatch
+./mvnw -q compile exec:exec -Ddemo=WeatherLogger
+./mvnw -q compile exec:exec -Ddemo=WeatherLogger -Dargs=data/readings-allbad.csv
+```
+
+On Windows, use `mvnw.cmd` in place of `./mvnw`.
+
+To just compile everything, or to run the tests:
+
+```
+./mvnw -q compile
+./mvnw test
+```
+
+A demo that crashes on purpose (`Demo05_Unhandled`) prints its stack trace and
+nothing else; the build is set up not to add Maven's own error output on top.
 
 ---
 
@@ -82,8 +108,10 @@ is worth fixing in week 10 rather than week 14.
 **Slide 7 — `Demo07_ScannerTrap`.** Let the broken loop scroll before you explain it.
 The guard stops it at 20 attempts; the real bug has no guard, which is why it hangs.
 
-**Slide 10 — the compiler error.** Copy `broken/B10_CheckedNotHandled.java.txt` into
-`src/` as a `.java` file and compile. Read the message out loud —
+**Slide 10 — the compiler error.** Copy the code from
+`broken/B10_CheckedNotHandled.java.txt` (below its dashed line) into
+`src/main/java/B10_CheckedNotHandled.java` and run `./mvnw -q compile`. Read the
+message out loud —
 *"unreported exception IOException; must be caught or declared to be thrown"* — because
 they will see that text hundreds of times. Delete it again afterwards.
 
@@ -92,7 +120,7 @@ they will see that text hundreds of times. Delete it again afterwards.
 
 ## Expected output
 
-`WeatherLogger`
+`./mvnw -q compile exec:exec -Ddemo=WeatherLogger`
 
 ```
 Reading data/readings.csv
@@ -109,9 +137,11 @@ DAY REPORT
   Quarantined sensors : [R5]
 ```
 
-`WeatherLogger data/readings-2099-01-01.csv`
+`./mvnw -q compile exec:exec -Ddemo=WeatherLogger -Dargs=data/readings-2099-01-01.csv`
 
 ```
+Reading data/readings-2099-01-01.csv
+
 Could not produce a report: No weather log could be read at "data/readings-2099-01-01.csv"
   caused by: java.nio.file.NoSuchFileException: data/readings-2099-01-01.csv
   falling back to yesterday's report instead.

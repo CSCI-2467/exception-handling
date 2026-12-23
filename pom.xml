@@ -14,6 +14,10 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
+    <!-- Which demo ./mvnw exec:exec runs, and its arguments:
+         ./mvnw -q compile exec:exec -Ddemo=WeatherLogger -Dargs=data/readings-allbad.csv -->
+    <demo>App</demo>
+    <args></args>
   </properties>
 
   <dependencyManagement>
@@ -86,5 +90,24 @@
         </plugin>
       </plugins>
     </pluginManagement>
+    <plugins>
+      <!-- Runs a demo in its own JVM (exec:exec, not exec:java) so an uncaught
+           exception prints the real stack trace, exactly as plain `java` would. -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <executable>java</executable>
+          <commandlineArgs>-classpath %classpath edu.cscc.${demo} ${args}</commandlineArgs>
+          <!-- Exit code 1 is an uncaught exception (Demo05 crashes on purpose).
+               Accept it so Maven does not bury the demo's stack trace under its own. -->
+          <successCodes>
+            <successCode>0</successCode>
+            <successCode>1</successCode>
+          </successCodes>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>

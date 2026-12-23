@@ -9,10 +9,10 @@ import java.util.List;
 /**
  * THE CAPSTONE. Every idea from the unit, in one program.
  * <p>
- * Run it:
- *   ./run.sh WeatherLogger                                  (the normal log)
- *   ./run.sh WeatherLogger data/readings-allbad.csv         (every row unusable)
- *   ./run.sh WeatherLogger data/readings-2099-01-01.csv     (file does not exist)
+ * Run it from the project root:
+ *   ./mvnw -q compile exec:exec -Ddemo=WeatherLoggerNoExceptionHandling                                     (the default log)
+ *   ./mvnw -q compile exec:exec -Ddemo=WeatherLoggerNoExceptionHandling -Dargs=data/readings-allbad.csv     (every row unusable)
+ *   ./mvnw -q compile exec:exec -Ddemo=WeatherLoggerNoExceptionHandling -Dargs=data/readings-2099-01-01.csv (file does not exist)
  * <p>
  * Every decision in summarize(), named:
  * <p>

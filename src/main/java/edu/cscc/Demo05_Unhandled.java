@@ -5,13 +5,14 @@ package edu.cscc;
  * <p>
  * This program crashes ON PURPOSE. That is the whole point - do not fix it.
  * <p>
- * Run it and read the output:
+ * Run it from the project root and read the output:
+ *   ./mvnw -q compile exec:exec -Ddemo=Demo05_Unhandled
  * <p>
  *   Exception in thread "main" java.lang.NullPointerException:
  *           Cannot invoke "String.trim()" because "station" is null
- *           at Demo05_Unhandled.parseRow(Demo05_Unhandled.java:NN)
- *           at Demo05_Unhandled.summarize(Demo05_Unhandled.java:NN)
- *           at Demo05_Unhandled.main(Demo05_Unhandled.java:NN)
+ *           at edu.cscc.Demo05_Unhandled.parseRow(Demo05_Unhandled.java:NN)
+ *           at edu.cscc.Demo05_Unhandled.summarize(Demo05_Unhandled.java:NN)
+ *           at edu.cscc.Demo05_Unhandled.main(Demo05_Unhandled.java:NN)
  * <p>
  * Read it in three moves:
  *   1. WHAT broke      - the TYPE on the first line.
@@ -20,7 +21,7 @@ package edu.cscc;
  *                         the top, oldest at the bottom.
  * <p>
  * ---------------------------------------------------------------------------
- * ABOUT THAT SECOND LINE (this matters, and it is why run.sh passes -g)
+ * ABOUT THAT SECOND LINE (this matters, and it is why Maven compiles with -g)
  * <p>
  * "Cannot invoke ... because "station" is null" is a HELPFUL NullPointerException,
  * JEP 358, shipped in Java 14 and on by default since Java 15. Before that, this
@@ -30,11 +31,11 @@ package edu.cscc;
  * The JVM can only print the VARIABLE NAME if the class file carries a local
  * variable table, which javac only emits when you compile with -g (or -g:vars).
  * Without it you get "<parameter1>" instead of "station" - still useful, less so.
- * Most IDEs compile with -g by default. run.sh does too.
+ * Most IDEs compile with -g by default. Maven does too.
  * <p>
- * Try it both ways:
- *   javac -g      -d out src/Demo05_Unhandled.java && java -cp out Demo05_Unhandled
- *   javac -g:none -d out src/Demo05_Unhandled.java && java -cp out Demo05_Unhandled
+ * Try it both ways (clean forces a recompile with the new setting):
+ *   ./mvnw -q clean compile exec:exec -Ddemo=Demo05_Unhandled
+ *   ./mvnw -q clean compile exec:exec -Ddemo=Demo05_Unhandled -Dmaven.compiler.debug=false
  * ---------------------------------------------------------------------------
  */
 public class Demo05_Unhandled {

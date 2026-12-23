@@ -1,22 +1,19 @@
 SLIDE 10 - the version that WILL NOT COMPILE
 
 This file has a .txt extension so it does not break the build. To reproduce the
-compiler error, copy it into src/ with a .java extension and compile:
+compiler error, copy the code BELOW the dashed line (not these notes) into a new
+file, src/main/java/B10_CheckedNotHandled.java, and compile from the project root:
 
-    cp broken/B10_CheckedNotHandled.java.txt src/B10_CheckedNotHandled.java
-    javac -g -d out src/*.java
+    ./mvnw -q compile
 
-Expected output (read it out loud - students will see this text hundreds of times):
+Expected error (read it out loud - students will see this text hundreds of times).
+Maven puts [ERROR], the file path and the line number in front of it:
 
-    src/B10_CheckedNotHandled.java:19: error: unreported exception IOException;
-    must be caught or declared to be thrown
-            Scanner f = new Scanner(Path.of("data/readings.csv"));
-                        ^
-    1 error
+    unreported exception java.io.IOException; must be caught or declared to be thrown
 
 Then delete it again:
 
-    rm src/B10_CheckedNotHandled.java
+    rm src/main/java/B10_CheckedNotHandled.java
 
 Two ways to make it compile, and they are the whole catch-or-specify rule:
     1. wrap the body in try/catch (IOException e)
